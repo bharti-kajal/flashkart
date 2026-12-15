@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import type { TypeOrmModuleOptions } from '@nestjs/typeorm';
 
-export function databaseConfig(config: ConfigService): TypeOrmModuleOptions {
+export function databaseConfig(config: ConfigService) {
   const ssl =
     config.get<string>('DB_SSL') ??
     (config.get<string>('NODE_ENV') === 'production' ? 'true' : 'false');
@@ -20,5 +20,5 @@ export function databaseConfig(config: ConfigService): TypeOrmModuleOptions {
     ssl: ssl === 'true' ? { rejectUnauthorized: true } : false,
     poolSize: 10,
     connectTimeoutMS: 5000,
-  };
+  } satisfies TypeOrmModuleOptions;
 }
